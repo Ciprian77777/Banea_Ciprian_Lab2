@@ -1,4 +1,4 @@
-﻿@page
+﻿@page "/"
 @model Banea_Ciprian_Lab2.Pages.Books.IndexModel
 
 @{
@@ -6,6 +6,15 @@
 }
 
 <h1>Index</h1>
+<form method="get" class="form-inline mb-3">
+    <label class="mr-2">Filter by author:</label>
+    <select asp-for="SelectedAuthorID" asp-items="Model.Authors" class="form-control mr-2">
+        <option value="">All</option>
+    </select>
+    <button type="submit" class="btn btn-secondary">Filter</button>
+    <a asp-page="./Index" class="btn btn-link">Reset</a>
+</form>
+
 
 <p>
     <a asp-page="Create">Create New</a>
@@ -16,33 +25,56 @@
             <th>
                 @Html.DisplayNameFor(model => model.Book[0].Title)
             </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Book[0].Author)
-            </th>
+    
             <th>
                 @Html.DisplayNameFor(model => model.Book[0].Price)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Book[0].PublishingDate)
             </th>
+            
+            <th>Publisher</th>
+            <th>Author</th>
+            <th>
+                 @Html.DisplayNameFor(model => model.Book[0].BookCategories)
+             </th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model.Book) {
-        <tr>
+@foreach (var item in Model.BookD.Books) {
+        
+    string selectedRow = "";
+               if (item.ID == Model.BookID)
+                {
+                    selectedRow = "table-success";
+                }
+ 
+                <tr class="@selectedRow">
+
             <td>
                 @Html.DisplayFor(modelItem => item.Title)
             </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Author)
-            </td>
+            
             <td>
                 @Html.DisplayFor(modelItem => item.Price)
             </td>
             <td>
                 @Html.DisplayFor(modelItem => item.PublishingDate)
             </td>
+            <td>
+                @item.Publisher?.PublisherName)
+            </td>
+            <td>@(item.Author != null ? item.Author.FirstName + " " + item.Author.LastName : "") </td>
+            <td>
+                @{
+                    foreach (var category in item.BookCategories)
+                    {
+                    @category.Category.ID @: @category.Category.CategoryName <br/>
+                    }
+                  }
+            </td>
+
             <td>
                 <a asp-page="./Edit" asp-route-id="@item.ID">Edit</a> |
                 <a asp-page="./Details" asp-route-id="@item.ID">Details</a> |
