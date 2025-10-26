@@ -25,6 +25,13 @@ namespace Banea_Ciprian_Lab2.Pages.Books
         public int BookID { get; set; }
         public int CategoryID { get; set; }
 
+        // Add this property for the selected author filter
+        [BindProperty(SupportsGet = true)]
+        public int? SelectedAuthorID { get; set; }
+
+        // Add this property for the list of authors
+        public SelectList Authors { get; set; }
+
         public async Task OnGetAsync(int? id, int? categoryID)
         {
             BookD = new BookData();
@@ -32,6 +39,7 @@ namespace Banea_Ciprian_Lab2.Pages.Books
             //se va include Author conform cu sarcina de la lab 2
             BookD.Books = await _context.Book
                 .Include(b => b.Publisher)
+                .Include(b => b.Author)
                 .Include(b => b.BookCategories)
                 .ThenInclude(b => b.Category)
                 .AsNoTracking()
@@ -46,5 +54,7 @@ namespace Banea_Ciprian_Lab2.Pages.Books
                 BookD.Categories = book.BookCategories.Select(s => s.Category);
             }
         }
+
+     
     }
 }
