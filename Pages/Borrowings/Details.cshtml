@@ -1,0 +1,56 @@
+﻿@page
+@model Banea_Ciprian_Lab2.Pages.Borrowings.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Borrowing</h4>
+    <hr />
+    <dl class="row">
+        <!-- Afișează numele complet al membrului -->
+        <dt class="col-sm-2">
+            Member
+        </dt>
+        <dd class="col-sm-10">
+            @($"{Model.Borrowing?.Member?.FirstName} {Model.Borrowing?.Member?.LastName}")
+        </dd>
+
+        <!-- Afișează detalii despre carte -->
+        <dt class="col-sm-2">
+            Book
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Borrowing?.Book?.Title
+            <br />
+            <small>Author: @Model.Borrowing?.Book?.Author</small>
+        </dd>
+
+        <!-- Data împrumutului (dacă există câmpul BorrowDate) -->
+        @if (Model.Borrowing?.BorrowDate != null)
+        {
+            <dt class="col-sm-2">
+                Borrow Date
+            </dt>
+            <dd class="col-sm-10">
+                @Model.Borrowing.BorrowDate.ToShortDateString()
+            </dd>
+        }
+
+        <!-- Data returnării -->
+        <dt class="col-sm-2">
+            Return Date
+        </dt>
+        <dd class="col-sm-10">
+            @Model.Borrowing?.ReturnDate.ToShortDateString()
+        </dd>
+    </dl>
+</div>
+
+<div>
+    <a asp-page="./Edit" asp-route-id="@Model.Borrowing?.ID">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>
